@@ -1,40 +1,22 @@
-require "google/cloud/storage"
 require "json"
 
 class Media::CloudStorageController < ApplicationController
+  # Media files are static assets served by the frontend's Firebase Hosting site (Frontend/public/media).
+  SIZES = JSON.parse(File.read(Rails.root.join('config/media_sizes.json'))).freeze
+
   attr_accessor :folder
-  rescue_from NoMethodError, with: :handle_no_method_error
 
-  def handle_no_method_error
-    render json: {
-      error: 'Could not access media storage. Please try again later.'
-    }, status: :internal_server_error
-  end
-
-  def initialize
-    super
-    @storage = Google::Cloud::Storage.new(
-      project_id: ENV['GCS_PROJECT_ID'],
-      project: ENV['GCS_PROJECT_NAME'],
-      credentials: Rails.root.join('config/secrets/galaxia-gcs.json')
-    )
-    @bucket = @storage.bucket "#{ENV['GCS_BUCKET_NAME']}"
-  end
-
-  def prefix
-    "media"
-  end
-
-  def get_file(path)
-    @bucket.file "#{prefix}/#{@folder}/#{path}"
+  def base_url
+    ENV.fetch('MEDIA_BASE_URL', 'https://galaxia-js.web.app/media')
   end
 
   def get_media(path)
-    file = get_file(path)
-    { url: file.public_url,
-      size: file.size,
-      public_url: file.media_url,
-      api_url: file.api_url }
+    key = "#{@folder}/#{path}"
+    url = "#{base_url}/#{key}"
+    { url: url,
+      size: SIZES[key],
+      public_url: url,
+      api_url: url }
   end
 
   def get_texture(texture)

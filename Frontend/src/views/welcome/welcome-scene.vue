@@ -66,7 +66,7 @@ export default defineComponent({
         dayLength: 0,
         luminosity: 3e27,
         texture: {
-          url: "https://firebasestorage.googleapis.com/v0/b/farpoint-js.appspot.com/o/sun%2Fsun.webp?alt=media&token=addfe03f-ecd7-4d25-b30f-2b0dceefd61c",
+          url: "/media/textures/stars/2k_sun.webp",
         },
         atmosphereTexture: null,
       };
