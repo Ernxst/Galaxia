@@ -1,9 +1,9 @@
 env = development
 env_file = .env.$(env)
 
-compose = docker-compose --env-file $(env_file)
+compose = docker compose --env-file $(env_file)
 ifeq ($(env), production)
-	compose = docker-compose -f docker-compose.yml -f docker-compose.production.yml --env-file $(env_file)
+	compose = docker compose -f docker-compose.yml -f docker-compose.production.yml --env-file $(env_file)
 endif
 exec = $(compose) exec web
 
