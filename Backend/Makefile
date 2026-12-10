@@ -38,7 +38,7 @@ up:
 down:
 	$(compose) down
 rspec:
-	$(compose) exec $(tty_flag) $(silent_flag) web bundle exec rspec $(args)
+	$(compose) exec $(tty_flag) web bundle exec rspec $(args)
 bash:
 	$(exec) sh
 wait:
